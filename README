@@ -1,0 +1,89 @@
+Author: Westly Orr
+Class: COMS 3270
+HW: Assignment 10
+Date: 4/28/2026
+
+Assignment Specification Explanation:
+ - This project is an addition to 1.09.
+ - General note: if you're ever lost on UI features, look at the top for a description, and the bottom for what button to press.
+ - MAIN ADDITIONAL FEATURES:
+ - - Go to the pokemart ('M' on the map) and enter the secret room by pressing 4.
+ - - - this opens up the UI and game mechanic for black jack...peak
+ - - - and yes, I implemented black jack, but you'll notice you don't have currency. The pokemon are your currency.
+ - - - - If you lose all your pokemon (i.e. no pokemon in the pokecenter or in your inventory) you lose the game and you're forced to exit, so you better lock in.
+ - - - Now, the rules for black jack are pretty straightforward, and I explain them in the UI if you aren't familiar.
+ - - - Also, it's not written well (i.e. not enough space in the UI to fit), but press '<' and '>' to cycle through cards if you, or the dealer, have drawn >3 cards.
+ - - - But yeah, it works like normal black jack
+ - - - - if you lose, you lose your pokemon
+ - - - - But if you win, wait ... A SLOT MACHINE (because who doesn't like more gambling)
+ - - - - - Simply put, spin the slot machine for your reward (and yes, if you won black jack, but lost the slot machine, you get nothing)
+ - - - - - The rewards are as follows:
+ - - - - - - any triple results in a prize
+ - - - - - - - "$$$" is the big prize, it gives 1-4 random pokemon level 30+.
+ - - - - - - - - And, upon gambling your very last pokemon, the UNTOLD FORTUNE, instead of 1-4, you win 1000 pokemon (just for fun), since the game is on line.
+ - - - - - - - "!!!" results in winning 1 level 1-15 pokemon
+ - - - - - - - "###" gives some revives
+ - - - - - - - "***" gives potions and pokeballs
+ - - - - - - any double results in a re-spin
+ - - - - - - all singles result in a loss
+ - - One last note, I changed the spawn to have no trainers because I didn't want to force you to fight trainers while trying to go to the pokemart. I mean, come on, we want to gamble.
+ - SIDE ADDITIONAL FEATURES:
+ - - It includes advanced UI features for combat and bag usage (I implemented this in 1.09, so I won't count it. However, just thought I'd mention it)
+ - - Allows the player to swap pokemon in the pokemon center
+ - - - pokemon can only get placed inside via the gambling mechanic
+ - - - pokemon can NOT get placed inside via catching wild pokemon, still a 0% chance if player current has 6 pokemon and 100% if less than 6
+ - - - you cannot place pokemon in the pokemon center, only swap pokemon or add pokemon to your inventory
+ - - - - cannot swap pokemon if < 6 pokemon are in the player's inventory
+
+To Run:
+    ./westly_pokemon_game
+
+To Compile:
+    make
+
+To Clean:
+    make clean
+
+Known Implementation Choices (pre 1.10):
+    - defeating a trainer and losing to a trainer makes them uninteractable.
+    - if you have no healthy pokemon, then you automatically flee every fight. Additionally (tester note), if you intentionally lose a battle, then no battles will trigger (only loss UI or flee UI). Thus, you can roam the map freely.
+    - it won't let you use revives, potions, and pokeballs where not necessary. Thus, nothing will happen (either press another option or quit).
+    - You have to select your pokemon in the UI before accessing swaps, bag items, and flee.
+
+Known Issues:
+    - You have the chance of starting with a pokemon that only has status moves and so does the trainer, leading into an infinite game loop. TO COMBAT THIS ISSUE, PLEASE PRESS THE '0' key. It's a little buggy (not recommeded), but it nukes the trainer's pokemon to 0 hp, thus allowing you to continue in the fight (this isn't written in the description at the bottom of the UI, but the full and true description is: "1-6 filled move, 7 opens bag, 8 to flee (if wild pokemon), 9 switch pokemon, 0 to nuke enemy pokemon")
+    - If there is any UI option you managed to get stuck in, apologies for that. I've debugged a lot of edge cases, but it's possible I've missed one. Just restart the program.
+
+Files Included:
+    CHANGELOG
+    README
+    Makefile
+    main.cpp
+    terrain_heap.cpp
+    terrain_heap.h
+    terrain_queue.cpp
+    terrain_queue.h
+    terrain_generator.cpp
+    terrain_generator.h
+    world_map.cpp
+    world_map.h
+    dijkstra_node.h
+    player.cpp
+    player.h 
+    trainer.cpp
+    trainer.h
+    trainer_heap.cpp
+    trainer_heap.h
+    input.cpp
+    input.h
+    character.cpp
+    character.h
+    csv_reader.cpp
+    csv_reader.h
+    pokemon.cpp
+    pokemon.h
+    blackjack.cpp
+    blackjack.h
+
+Side Notes:
+    - While I've never personally played any pokemon game, I've tried my best to make it similar to the video. Apologies for any small logical mistakes! As for the gambling side, I thought it was funny.

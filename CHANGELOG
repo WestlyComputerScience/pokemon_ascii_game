@@ -1,0 +1,89 @@
+1/28/2026 4:11PM - created the project and made create_board(), paint_board, and main() with very basic implementation
+1/29/2026 9:06PM - Successfully generates terrain with outside borders and exits in create_board(). I also created, tested, and currently finished terrain_queue.c and terrain_queue.h for my queue implementation for this project.
+1/30/2026 8:50PM - Successfully created terrain_heap.c and terrain_heap.h. 
+1/30/2026 9:32PM - Running into some issues with dijkstra's implementation, need to fix terrain_heap.c and terrain_heap.h to adjust to my implementation. Note to future self, current version of dijkstra's exhibits extreme performance and memory cost.
+1/31/2026 5:00PM - Done some major changes to terrain_heap.c, terrain_heap.h, and assignment-1. I've forgotten all the methods I've changed, but the methods I've added were dijkstra helpers in assignment-1.c and terrain_heap_update_heap() in terrain_heap.
+1/31/2026 9:51PM - I've basically touched every method in this project except the queue. I've mostly done performance/memory improvements, since my board no longer generates. As of right now, I've laid some ideas out to finish by tomorrow, but currently the gate pathfinding doesn't seem to be working too well.
+2/1/2026 3:58PM - After a long time, my dijkstra's function works and it works fast. The culprit, my terrain_heap_resize() function currently doesn't work and backtracking in my dijkstra's was incorrect. I fixed the backtracking, but my heap resizing has yet to be fixed. I'll worry about that later since I need to finish core functionality for the assignment before the due date.
+2/1/2026 5:00PM - Made some changes to terrain_queue.c and terrain_queue.h to work better with my assignment-1.c. Got create_terrain_seed_spawns() to work and now the world is being generated. Just need some finished touches with documentation and pokimarts etc.
+2/1/2026 8:47PM - made place_pokimart_and_pokicenter() to finish off the project and did a lot of documentation work.
+2/2/2026 7:30PM - Made terrain_generator.c and terrain_generator.h and moved all my assignment-1 files there. Renamed assignment-1 to main in preparation for assignment-2. I also made changes to the Makefile and README to better suit future endeavours.
+2/3/2026 9:08PM - Created world_map.c and .h to house all the maps. Additionally, I did some work on terrain_generator to use a struct map instead and store the world map's coordinates inside as well as the 2D array of chars.
+2/4/2026 9:26PM - Made some more changes to world_map and terrain_generator by adding more methods and adapting to assignment 2. As of right now, my stack size limit is reached, lol (segmentation fault).
+2/5/2026 9:10PM - Made some changes to world_map and terrain_generator. The map generations for grid spaces and difficulty appear to be working. I also transferred memory allocation from stack to heap to avoid stack overflow issues. Additionally, the gate pairing needs fixing.
+2/6/2026 5:36PM - Got the gate paring to work. I also got I/O setup for n, s, e, w, and q. Now, I need to not generate gates at the edges and accept I/O for f. This will take some time as my dijkstra's will need to be re-worked, lol.
+2/7/2026 5:14PM - Made some progress on reworking my dijkstra calls and gate generation logic. It all works except for corner gates. Updated terrain_generator, main, and world_map.
+2/7/2026 8:49PM - After hard coding some conditional statements and path generating logic, I believe I have found all of the edge cases possible for assignment 2. It successfully finds paths to borders, corrects the user on their errors, and now checks conditionally which paths are to be generated.
+2/9/2026 9:22PM - Starting working on assignment 3. Created the trainer.c and trainer.h class. Didn't do too much other than some planning and implementing trainer_init().
+2/10/2026 9:13PM - Created player.c and .h, also ran into a header cycle problem which took a bit to fix. Layed out some trainer updates in terrain_generator and trainer.
+2/11/2026 9:44PM - Just realized I was calling some of the years in my CHANGELOG 2025, lol, fixed it. Also, implemented some generics(ish) with my trainer class and some dijkstra implementation. I have yet to test it due to the explanation in tomorrow's class.
+2/12/2026 9:50PM - Finished a lot of work in trainer, redid some of the makefile, and made changes to world_map. Made dijkstra_node global along with map HEIGHT and WIDTH.
+2/13/2026 9:05PM - Redid my makfile a couple of times. I finished off trainer, player, and world_map. Assignment-3 looks good to go, but example terminal output has yet to be posted. Thus, I will hold off until further notice. I also did a good amount of documentation.
+2/17/2026 7:58PM - Updated the README according to assignment-3 specifications and fixed my terminal output, it should be good to go now!
+2/17/2026 8:34PM - Laid out some trainer groundwork for assignment-4 with each trainer class taken account for.
+2/18/2026 4:10PM - Updated world_map to have a priority queue (heap in my case) for the trainers and PC. For the most part, began to work on a generic array list (doesn't need to be but I felt motivated) to keep track of the # of trainers on a map.
+2/18/2026 9:16PM - It was a pretty solid day, I got the basics of my generic dynamic array working enough to store and spawn all the trainers. Now, I need to make sure to read the switch, implement a heap for the trainers (repurpose the old one), and implement movement logic.
+2/19/2026 8:40PM - After what was mentioned in class, I decided to use a 2D array (in concept, but really 1D to help the cache) to store the trainers in my map struct.
+2/20/2026 5:38PM - Finished destroying the byte monster, kept eating all my memory.
+2/20/2026 7:58PM - Did some more work with fixing up trainer memory leaks (now no matter how many you try to spawn we should be good). Now I need to work on altering my heap so it can work with the trainers and make all their movements.
+2/21/2026 4:52PM - Took me a bit, but I made an untested version of the trainer heap similar to the priority queue discussed in class. Next up, movement logic for the trainers and we should be good. I also made sure that this heap included the player as a potential value with type checking. 
+2/22/2026 4:00PM - Finished dArray implementation (aka I redid it to study and copy/pasted that folder for future usage)
+2/22/2026 9:40PM - Implemented a lot of trainer pathing in trainer, tweaked trainer_heap, and added some methods to world_map in preparation for trainer movement. I also started using the dynamic array to keep track of the trainers on the map.
+2/23/2026 9:59PM - After a lot of circling and backtracking, I've decided to get rid of the dArray, only use a weird version of my heap/priority-queue, and have heavily upated world_map, terrain_generator, and trainer_heap.
+2/24/2026 10:05PM - I'd like to think I've made progress, but somethings wrong with my movement heap and I can't seem to figure out why. Regardless, pretty much almost all the logic for assignment-4 is put in place.
+2/25/2026 11:00PM - Lots of rewriting code, yesterday me failed a lot, so basically redid all his work (sad face).
+2/26/2026 9:20PM - Fixed the bug where hikers and rivals were getting "stuck." I also implemented some randomness in the way they move!
+2/27/2026 5:31PM - Messed around with some macros, couldn't really get the logic to work, so I decided to stick with older implementation.
+3/3/2026 10:19PM - Began working on assignment-5 by creating input.c and input.h for ncurses implementation. On a side note, it's pretty funny watching my terminal freak out when I make out of bounds movement.
+3/4/2026 10:24PM - I've successfully gotten player movement to work with ncurses! On a side note, I messed around with animation(ish) a little, lol.
+3/5/2026 10:16PM - Did some more UI and input updates, nothing much to say really. Also some bug fixes with paint_board() and player movement.
+3/6/2026 9:21PM - Took me a bit, but I managed to get the trainer UI working and calculating properly (90% confident :D). Now I need to simply add trainer battle UI, debug/info prints in map, and color!
+3/7/2026 9:04PM - Fixed up the trainer interface a little more, added color, and worked on some trainer battle UI. I'm also confident I fixed all the bugs regarding rivals and hikers tracking the player. Implemented a "dead state" where trainers no longer move. All that's left is to print helpful messages to let the player know they can't move there!
+3/8/2026 5:58PM - Finished assignment 5 requirements. I've also added a small tip cycling feature to help the player with any of the game mechanics!
+3/11/2026 3:40PM - Tiny bug fix to not allow trainers to move onto other tiles with a player over a "dead" trainer. Additionally, I've submitted assignment 1.05! Also, I've been working on copying everything over to C++, oh no, lol. List of successful C++ conversion: Makfile, converted all filenames, got rid of dArray (didn't need it).
+3/11/2026 10:00PM - More C++ Conversions: changed dijkstra_node to global vars and converted to C++, main cleanup. The rest to C++ and cleanup: terrain_generator.h and terrain_generator.cpp (90% complete, need overall check)
+3/12/2026 3:50PM - Did some more work converting to C++: terrain_generator fixes, trainer.h
+3/12/2026 10:43PM - fixed up trainer.h and converted trainer.c
+3/15/2026 5:45PM - Okay, in an attempt to try and work with the compiler, the following classes were converted quickly: world_map, terrain_queue
+3/16/2026 11:45AM - I've also done this classes in quick succession: Input, Main, Player, TerrainHeap, TrainerHeap
+3/16/2026 4:00PM - Worked on getting project to compile in C++, finished. Worked on segfault errors
+3/17/2026 3:08PM - Got nothing done today, spent hours bug fixing but I cannot find the problem. Unfortunate.
+3/18/2026 3:13PM - It works in C++ :D.
+3/19/2026 5:52PM - Started to work on gates linking up, currently in a rough state.
+3/20/2026 ?:??PM - Worked on the project, however, ran into some unreleated hardware issues, leading to me (2 days later) not knowing what changes I made, lol.
+3/22/2026 5:42PM - Back on the grind! Managed to get map traversal working, huzzah! I've also unimplemented overriding terrain symbols (bad for state transitions). Additionally, I've done some work on the fly command, but it doesn't work in it's current state.
+3/23/2026 9:20PM - Fly command now works, but it's having trouble with map painting.
+3/24/2026 9:42PM - minor changes, same problem. Didn't have enough time to fix it today.
+3/25/2026 9:57PM - Fixed the paint bug! Additionally, I implemented a feature to tell the player what map location they're in relative to the world map. I also found a bug where my map normally generates borders as a 4x4 and lets the player go out of bounds, but I managed to fix that pretty quickly. Also, the 1st and 3rd quadrants for fly are inverted and I have no ieda as to why.
+3/26/2026 9:48PM - Okay, after mustering the final bit of brain juice I had left, the fly command appears to be fixed locationally-wise. Additionally, I also fixed the bug where a player could fly on a trainer! I also found a bug where my pokimart/center spawning stopped working. I now fixed the spawning and difficulty, there was an error in my C++ transition.
+3/27/2026 8:19PM - Fixed the Makefile, lol. Fixed the pokicenter bug. Implemented inheritence. I uhhh, also ran valgrind. We have a LOT of memory cleanup to do.
+3/28/2026 3:31PM - Fixed all memory issues, huzzah! With this, assignment 6 is complete!
+3/31/2026 10:22PM - Began working on assignment 7. Created class and header file csv_reader in order to accomplish this task. Overall, got a little bit of setup done.
+4/1/2026 10:19PM - April Fools, peak. Anyways, my CsvReader can now read csv files, it just needs to convert INT_MAX to an empty string.
+4/2/2026 10:05PM - Fixed the empty string issue. Additionally, made it so type_names only reads english id's. I also hard checked all the csv outputs, they work!
+4/3/2026 12:17PM - Submitted assignment-7! Huzzah.
+4/3/2026 ?:??PM - Began working on assignment 1.08. Didn't get much done, lol.
+4/4/2026 ?:??PM - Began working on giving the pokemon the required stats. (forgot to write time again, lol).
+4/5/2026 9:37PM - Another good chunk of work done today. Next logical step would be to fix levels with maps, then add the UI for battle/catching to test.
+4/6/2026 11:20PM - Fixed leveling with maps, and working on pokemon battle UI. Bug fixes: level to map system had critical error, fixed.
+4/7/2026 9:44PM - I did a lot of messing around with UI, maybe too much, lol. Added move information to UI system, seems to be good for now. New bug: duplicate moves.
+4/8/2026 8:45PM - pretty confident I fixed the duplicate move issue, yay. Touched up the UI a wee bit more. Added the intro scene for the player to choose their pokemon. Implemented storage pokemon for battle UI.
+4/9/2026 10:20PM - Gave trainers pokemon along with a UI interface. Fixed the flying bug and cleaned up main code. Updated documentation.
+4/10/2026 8:49AM - Fixed the makefile!
+4/11/2026 9:06PM - Switched back to regular pokemon spawn. Submitted assignment 1.08!
+4/13/2026 11:10PM - Began working on assignment 1.09. Worked on some more UI implementation.
+4/14/2026 10:00PM - Continued to work on UI implementation and and calculating attack damage for pokemon (types included).
+4/15/2026 4:10PM - Did a little more work on the battle system.
+4/15/2026 11:03PM - Okay, my current pokemon battle mechanics are quite laughable. When you initate a fight (only works for trainers), you somehow only have your turns go, with a random chance of your attack going multiple times; thus, you can't lose. Funny, but a simple fix I'm assuming. Anyways, I worked on the fighting system for a good while today and got a basic version with a semi-broken loop working.
+4/16/2026 9:45PM - Uhhh, I think the fighting mechanic works now, so that's pretty hype. Spent a while fixing that. Additionally, began working on the bag implementation.
+4/17/2026 9:20PM - Did a lot more work on battle mechanics with the bag. Now I just need to patch it up and implement the flee mechanic.
+4/18/2026 10:22PM - I won't lie, I've spent way too long on doing UI stuff and written a bunch of redundant code, but I like the aesthetic my game has. However, after implementing all required specifications, there's still a couple of bugs lying around. Very sad I know, but, I'm tired of fighting segfaults for the night, lol.
+4/19/2026 8:06PM - More bug fixes today. I also tuned the trainer spawn. Overall, the game appears to be functional! Submitted 1.09!
+4/21/2026 ?:??PM - Okay, for the 1.10 assignment, I've decided to implement black jack as a pokemon game extension! If extra time permits, I'd also like to make a slot machine, just for fun, lol. Thus, I started working on my implementation of black jack.
+4/22/2026 11:19PM - Did a lot of UI work for the cards, but the entire set can now be generated. I also started working on UI text screens.
+4/23/2026 10:16PM - Did a little more work. However, small bug with UI cards on terminal (I need more space, lol).
+4/24/2026 10:12PM - Did a solid amount of work today, big W. Mostly UI implementations for black jack and fixes.
+4/25/2026 ?:??PM - Okay, I'm 90% confident there's no more bugs in basic Black Jack, lol. Did some work on slot machine.
+4/26/2026 10:49PM - Pretty sure slot machine is all good, huzzah. I've also gotten boggled down in implementing the pokemon center reserve system to pair with slot rewards.
+4/27/2026 10:53PM - Got the pokemon reserve working. Did a LOT of documentation. I've also worked extensively, but the game appears to be in a working state. All that's left would be to explain my updates/game in the README.
+4/28/2026 8:51PM - finished the README and the double ace's bug at the beginning, but now, the project has come to an end. I had a really great time working on it throughout the course, learned a lot, and I hope you enjoyed! In this pile of mess, of which I'll probably refer to as in the future, I'll always remember gambling pokemon with the lads in COMS 3270. With this, I've submitted 1.10.
